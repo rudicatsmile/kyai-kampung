@@ -1,0 +1,266 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum GalleryType {
+  PHOTO
+  VIDEO
+}
+
+model Admin {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(80)
+  email        String   @unique @db.VarChar(120)
+  passwordHash String   @db.VarChar(255)
+  createdAt    DateTime @default(now())
+}
+
+model SermonCategory {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(60)
+  slug        String   @unique @db.VarChar(80)
+  description String?  @db.VarChar(300)
+  sermons     Sermon[]
+  createdAt   DateTime @default(now())
+}
+
+model Sermon {
+  id           Int            @id @default(autoincrement())
+  title        String         @db.VarChar(150)
+  slug         String         @unique @db.VarChar(180)
+  description  String         @db.Text
+  youtubeId    String?        @db.VarChar(11)
+  audioPath    String?        @db.VarChar(255)
+  materialPath String?        @db.VarChar(255)
+  categoryId   Int
+  category     SermonCategory     @relation(fields: [categoryId], references: [id])
+  homeSettings HomePageSettings[]
+  publishedAt  DateTime
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([categoryId])
+  @@index([publishedAt])
+}
+
+model Event {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(150)
+  startAt     DateTime
+  venue       String   @db.VarChar(150)
+  city        String   @db.VarChar(80)
+  description String?  @db.VarChar(500)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([startAt])
+}
+
+model ArticleCategory {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique @db.VarChar(60)
+  slug      String    @unique @db.VarChar(80)
+  articles  Article[]
+  createdAt DateTime  @default(now())
+}
+
+model Tag {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique @db.VarChar(30)
+  slug     String    @unique @db.VarChar(40)
+  articles Article[]
+}
+
+model Article {
+  id          Int             @id @default(autoincrement())
+  title       String          @db.VarChar(150)
+  slug        String          @unique @db.VarChar(180)
+  excerpt     String          @db.VarChar(300)
+  content     String          @db.LongText
+  coverPath   String?         @db.VarChar(255)
+  categoryId  Int
+  category    ArticleCategory @relation(fields: [categoryId], references: [id])
+  tags        Tag[]
+  publishedAt DateTime
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([categoryId])
+  @@index([publishedAt])
+}
+
+model GalleryItem {
+  id        Int         @id @default(autoincrement())
+  type      GalleryType
+  title     String      @db.VarChar(120)
+  caption   String?     @db.VarChar(300)
+  imagePath String?     @db.VarChar(255)
+  youtubeId String?     @db.VarChar(11)
+  createdAt DateTime    @default(now())
+
+  @@index([type, createdAt])
+}
+
+model Testimonial {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(80)
+  origin    String   @db.VarChar(100)
+  message   String   @db.VarChar(500)
+  createdAt DateTime @default(now())
+}
+
+model Book {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(150)
+  year        Int?
+  description String   @db.VarChar(1000)
+  coverPath   String?  @db.VarChar(255)
+  createdAt   DateTime @default(now())
+}
+
+model Invitation {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  contact   String   @db.VarChar(20)
+  eventDate DateTime @db.Date
+  location  String   @db.VarChar(200)
+  createdAt DateTime @default(now())
+}
+
+model Subscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique @db.VarChar(120)
+  createdAt DateTime @default(now())
+}
+
+model LiveStatus {
+  id         Int      @id @default(1)
+  isLive     Boolean  @default(false)
+  title      String?  @db.VarChar(100)
+  youtubeUrl String?  @db.VarChar(255)
+  updatedAt  DateTime @updatedAt
+}
+
+enum ProfileTimelineType {
+  JOURNEY
+  EDUCATION
+}
+
+model Profile {
+  id           Int      @id @default(1)
+  fullName     String   @db.VarChar(120)
+  nickname     String   @db.VarChar(80)
+  origin       String   @db.VarChar(100)
+  portraitPath String?  @db.VarChar(255)
+  portraitAlt  String   @db.VarChar(160)
+  biography    String   @db.Text
+  vision       String   @db.Text
+  updatedAt    DateTime @updatedAt
+}
+
+model ProfileTimelineItem {
+  id          Int                 @id @default(autoincrement())
+  type        ProfileTimelineType
+  year        String              @db.VarChar(20)
+  title       String              @db.VarChar(150)
+  place       String              @db.VarChar(150)
+  description String              @db.VarChar(500)
+  sortOrder   Int
+
+  @@index([type, sortOrder])
+}
+
+model ProfileMission {
+  id        Int    @id @default(autoincrement())
+  content   String @db.VarChar(500)
+  sortOrder Int
+
+  @@index([sortOrder])
+}
+
+model ProfileValue {
+  id          Int    @id @default(autoincrement())
+  title       String @db.VarChar(100)
+  description String @db.VarChar(500)
+  sortOrder   Int
+
+  @@index([sortOrder])
+}
+
+model SiteContact {
+  id              Int      @id @default(1)
+  secretariatName String   @db.VarChar(180)
+  address         String   @db.VarChar(255)
+  city            String   @db.VarChar(120)
+  whatsappDisplay String   @db.VarChar(60)
+  whatsappUrl     String   @db.VarChar(255)
+  email           String   @db.VarChar(160)
+  serviceHours    String   @db.VarChar(160)
+  footerTagline   String   @db.VarChar(180)
+  updatedAt       DateTime @updatedAt
+}
+
+model SocialLink {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(80)
+  handle    String   @db.VarChar(120)
+  url       String   @db.VarChar(500)
+  icon      String   @db.VarChar(40)
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+enum HeroMediaType {
+  VIDEO
+  PHOTO
+}
+
+model HomePageSettings {
+  id                   Int           @id @default(1)
+  heroType             HeroMediaType @default(VIDEO)
+  heroGreeting         String        @db.VarChar(180)
+  heroHeading          String        @db.VarChar(120)
+  heroTagline          String        @db.VarChar(300)
+  heroPosterPath       String?       @db.VarChar(255)
+  heroPosterAlt        String        @db.VarChar(180)
+  heroYoutubeId        String?       @db.VarChar(11)
+  heroVideoTitle       String        @db.VarChar(160)
+  featuredSermonId     Int?
+  featuredSermon       Sermon?       @relation(fields: [featuredSermonId], references: [id], onDelete: SetNull)
+  showSermons          Boolean       @default(true)
+  sermonsTitle         String        @db.VarChar(120)
+  sermonsSubtitle      String        @db.VarChar(255)
+  showEvents           Boolean       @default(true)
+  eventsTitle          String        @db.VarChar(120)
+  eventsSubtitle       String        @db.VarChar(255)
+  showArticles         Boolean       @default(true)
+  articlesTitle        String        @db.VarChar(120)
+  articlesSubtitle     String        @db.VarChar(255)
+  showTestimonials     Boolean       @default(true)
+  testimonialsTitle    String        @db.VarChar(120)
+  testimonialsSubtitle String        @db.VarChar(255)
+  showSocial           Boolean       @default(true)
+  socialTitle          String        @db.VarChar(120)
+  socialSubtitle       String        @db.VarChar(255)
+  seoTitle             String        @db.VarChar(120)
+  seoDescription       String        @db.VarChar(255)
+  updatedAt            DateTime      @updatedAt
+}
+
+model SiteBranding {
+  id            Int      @id @default(1)
+  logoPath      String?  @db.VarChar(255)
+  logoAlt       String   @db.VarChar(160)
+  showBrandText Boolean  @default(true)
+  faviconPath   String?  @db.VarChar(255)
+  updatedAt     DateTime @updatedAt
+}

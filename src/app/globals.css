@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-50: 155 40% 96%;
+    --brand-100: 155 38% 91%;
+    --brand-200: 155 38% 82%;
+    --brand-300: 155 40% 68%;
+    --brand-400: 155 42% 52%;
+    --brand-500: 155 42% 36%;
+    --brand-600: 155 44% 31%;
+    --brand-700: 155 45% 28%;
+    --brand-800: 155 47% 20%;
+    --brand-900: 155 50% 10%;
+
+    --background: 40 30% 98%;
+    --foreground: 30 15% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 15% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 15% 14%;
+    --primary: 155 45% 28%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 35 20% 90%;
+    --secondary-foreground: 30 15% 14%;
+    --muted: 35 20% 93%;
+    --muted-foreground: 30 12% 36%;
+    --accent: 155 38% 91%;
+    --accent-foreground: 155 47% 20%;
+    --destructive: 0 72% 44%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 145 55% 30%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 40%;
+    --warning-foreground: 30 15% 14%;
+    --border: 35 20% 86%;
+    --input: 35 20% 84%;
+    --ring: 155 45% 28%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 155 20% 8%;
+    --foreground: 40 20% 92%;
+    --card: 155 15% 12%;
+    --card-foreground: 40 20% 92%;
+    --popover: 155 15% 12%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 155 42% 52%;
+    --primary-foreground: 155 50% 10%;
+    --secondary: 155 15% 18%;
+    --secondary-foreground: 40 20% 92%;
+    --muted: 155 14% 17%;
+    --muted-foreground: 40 12% 72%;
+    --accent: 155 30% 20%;
+    --accent-foreground: 155 40% 92%;
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 145 50% 45%;
+    --success-foreground: 155 50% 10%;
+    --warning: 42 90% 55%;
+    --warning-foreground: 30 15% 14%;
+    --border: 155 15% 22%;
+    --input: 155 15% 24%;
+    --ring: 155 42% 52%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-foreground;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
